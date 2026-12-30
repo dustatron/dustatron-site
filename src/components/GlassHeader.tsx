@@ -7,13 +7,12 @@ export default function GlassHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
-    { label: "Home", href: "/" },
     { label: "Experience", href: "#experience" },
+    { label: "Projects", href: "#projects" },
     { label: "Skills", href: "#skills" },
     { label: "Community", href: "#community" },
     { label: "Education", href: "#education" },
     { label: "GitHub", href: "https://github.com/dustatron" },
-    { label: "RSS", href: "/rss.xml" },
   ];
 
   return (
@@ -28,7 +27,7 @@ export default function GlassHeader() {
           href="/"
           className="text-lg font-bold font-mono text-primary hover:text-primary/80 transition-colors"
         >
-          The Dusty Lab
+          Dusty McCord
         </a>
         <div className="hidden md:flex items-center gap-6">
           {navItems.map((item) => (

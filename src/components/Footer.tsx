@@ -38,7 +38,10 @@ export default function Footer() {
           </a>
         </motion.div>
         <p className="text-foreground/50 text-sm">
-          Built with Astro + React + Tailwind
+          Built with Astro + React + Tailwind ·{" "}
+          <a href="/blog" className="hover:text-primary transition-colors">
+            Notes archive
+          </a>
         </p>
       </div>
     </footer>

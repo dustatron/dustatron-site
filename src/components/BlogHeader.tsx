@@ -8,9 +8,8 @@ export default function BlogHeader() {
 
   const navItems = [
     { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
+    { label: "Notes", href: "/blog" },
     { label: "GitHub", href: "https://github.com/dustatron" },
-    { label: "RSS", href: "/rss.xml" },
   ];
 
   return (
@@ -25,7 +24,7 @@ export default function BlogHeader() {
           href="/"
           className="text-lg font-bold font-mono text-primary hover:text-primary/80 transition-colors"
         >
-          The Dusty Lab
+          Dusty McCord
         </a>
         <div className="hidden md:flex items-center gap-6">
           {navItems.map((item) => (

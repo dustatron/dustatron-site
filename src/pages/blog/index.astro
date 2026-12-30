@@ -1,3 +1,60 @@
 ---
-return Astro.redirect("/", 301);
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import BlogHeader from "@/components/BlogHeader";
+import Footer from "@/components/Footer";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 ---
+
+<Layout
+  title="Notes | Dusty McCord"
+  description="Archived notes on Claude Code and AI developer workflows by Dusty McCord."
+>
+  <BlogHeader client:only="react" />
+  <main class="pt-28 pb-16 px-4">
+    <div class="max-w-3xl mx-auto">
+      <header class="mb-10">
+        <h1 class="text-3xl md:text-4xl font-bold text-foreground mb-3">
+          Notes
+        </h1>
+        <p class="text-foreground/70">
+          Archived write-ups on Claude Code and AI developer workflows.
+        </p>
+      </header>
+      <div class="space-y-6">
+        {posts.map((post) => (
+          <a
+            href={`/blog/${post.id}`}
+            class="block backdrop-blur-md bg-white/10 dark:bg-white/5 rounded-xl border border-white/20 dark:border-white/10 shadow-lg p-6 hover:bg-white/20 dark:hover:bg-white/10 transition-colors"
+          >
+            <article>
+              <h2 class="text-xl font-semibold text-foreground mb-2">
+                {post.data.title}
+              </h2>
+              <p class="text-muted-foreground text-sm mb-3">
+                {formatDate(post.data.pubDate)}
+              </p>
+              <p class="text-foreground/80">{post.data.description}</p>
+              {post.data.tags.length > 0 && (
+                <div class="flex flex-wrap gap-2 mt-4">
+                  {post.data.tags.map((tag) => (
+                    <span class="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </article>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+  <Footer client:only="react" />
+</Layout>

@@ -31,3 +31,7 @@ claude-conversations/
 
 # Local Netlify folder
 .netlify
+
+# Private work history & performance reviews
+work-history/
+

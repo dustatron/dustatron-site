@@ -4,8 +4,8 @@ import { getCollection } from "astro:content";
 export async function GET(context) {
   const posts = (await getCollection("blog")).filter((p) => !p.data.draft);
   return rss({
-    title: "The Dusty Lab",
-    description: "AI tricks, tips, and tools that actually work.",
+    title: "Dusty McCord",
+    description: "Archived notes on Claude Code and AI developer workflows.",
     site: context.site,
     items: posts
       .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
